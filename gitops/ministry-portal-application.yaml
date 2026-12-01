@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+ name: ministry-portal-gitops
+ namespace: argocd
+spec:
+ project: default
+ source:
+ repoURL: https://github.com/salasedogo71-sudo/ministry-devops-lab.git
+ targetRevision: lab/integrated-automation
+ path: helm/ministry-portal
+ helm:
+ releaseName: ministry-portal
+ valueFiles:
+ - values-dev.yaml
+ destination:
+ server: https://kubernetes.default.svc
+ namespace: gitops-lab
+ syncPolicy:
+ syncOptions:
+ - CreateNamespace=false
