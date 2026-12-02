@@ -8,7 +8,7 @@ pipeline {
     environment {
         IMAGE_NAME = 'ministry-portal:ci'
         TRIVY_CACHE_DIR = '/var/lib/jenkins/.cache/trivy'
-        SECURITY_THRESHOLD = 'CRITICAL'
+        SECURITY_THRESHOLD = 'HIGH,CRITICAL'
     }
     stages {
         stage('Checkout') {
