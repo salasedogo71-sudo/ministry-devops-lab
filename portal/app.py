@@ -13,7 +13,7 @@ class PortalHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "text/plain")
             self.end_headers()
             self.wfile.write(
-                b"Ministry Administrative Services Portal"
+                b"Premiere modification du projet groupe 5"
             )
             return
         self.send_response(404)
